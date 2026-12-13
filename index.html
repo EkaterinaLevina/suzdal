@@ -204,7 +204,7 @@
     color: #ffffff;
   }
 
-  /* Элегантная кнопка Scarica report в цвете индиго с золотой окантовкой */
+  /* Кнопка Scarica report: индиго с золотой окантовкой */
   #rus-trainer-tilda-widget .cr-btn-report {
     background: #26008C;
     color: #ffffff;
@@ -420,11 +420,11 @@
     left: 0;
     right: 0;
     top: calc(100% + 4px);
-    z-index: 120;
+    z-index: 150;
     background: #ffffff;
     border: 1.5px solid #26008C;
     border-radius: 10px;
-    box-shadow: 0 10px 26px rgba(24, 24, 27, 0.16);
+    box-shadow: 0 10px 26px rgba(24, 24, 27, 0.18);
     max-height: 260px;
     overflow-y: auto;
     padding: 0.25rem;
@@ -1278,10 +1278,13 @@
     if (!root || root.dataset.crInitialized === "1") return;
     root.dataset.crInitialized = "1";
 
+    // Останавливаем всплытие событий на границе виджета (capture: false),
+    // чтобы не блокировать клики внутри выпадающих списков, но защищать попап Tilda от закрытия
     var stopEvents = ["click", "mousedown", "mouseup", "pointerdown", "pointerup", "dragstart", "drop", "submit"];
     stopEvents.forEach(function(evtName) {
-      root.addEventListener(evtName, function(e) { e.stopPropagation(); }, true);
-      root.addEventListener(evtName, function(e) { e.stopPropagation(); }, false);
+      root.addEventListener(evtName, function(e) {
+        e.stopPropagation();
+      }, false);
     });
 
     var currentFontSize = 20;
@@ -1346,6 +1349,12 @@
 
     document.addEventListener("click", function() {
       closeAllDropdowns();
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closeAllDropdowns();
+      }
     });
 
     function updateCounters() {
@@ -1628,6 +1637,11 @@
         else if (action === "reset-task") resetTask(actionBtn.getAttribute("data-target-task"));
         else if (action === "check-task-4") checkAllTask4();
         else if (action === "download-report") downloadReport();
+        return;
+      }
+
+      if (!target.closest(".cr-dropdown")) {
+        closeAllDropdowns();
       }
     });
 
