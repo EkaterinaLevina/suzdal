@@ -204,20 +204,22 @@
     color: #ffffff;
   }
 
-  #rus-trainer-tilda-widget .cr-btn-gold {
-    background: #C59B27;
-    color: #18181b;
-    border: none;
+  /* Элегантная кнопка Scarica report в цвете индиго с золотой окантовкой */
+  #rus-trainer-tilda-widget .cr-btn-report {
+    background: #26008C;
+    color: #ffffff;
+    border: 1.5px solid #C59B27;
     border-radius: 8px;
-    padding: 0.45rem 0.95rem;
+    padding: 0.4rem 0.95rem;
     font-size: 0.85rem;
     font-weight: bold;
     cursor: pointer;
-    transition: filter 0.15s;
+    box-shadow: 0 2px 8px rgba(38, 0, 140, 0.18);
+    transition: background 0.15s, transform 0.1s;
   }
 
-  #rus-trainer-tilda-widget .cr-btn-gold:hover {
-    filter: brightness(0.94);
+  #rus-trainer-tilda-widget .cr-btn-report:hover {
+    background: #1b0066;
   }
 
   /* Карточки заданий */
@@ -296,14 +298,19 @@
 
   #rus-trainer-tilda-widget .cr-textarea {
     width: 100%;
-    min-height: 74px;
-    padding: 0.55rem 0.75rem;
+    min-height: 78px;
+    padding: 0.6rem 0.8rem;
     border: 1.5px solid #d4d0e6;
     border-radius: 8px;
     font-size: 0.92rem;
+    line-height: 1.45;
     color: #18181b;
     background: #ffffff;
     resize: vertical;
+  }
+
+  #rus-trainer-tilda-widget .cr-textarea.cr-textarea-tall {
+    min-height: 165px;
   }
 
   #rus-trainer-tilda-widget .cr-textarea:focus {
@@ -812,7 +819,7 @@
     </div>
     <div class="cr-toolbar-group">
       <button type="button" class="cr-btn-secondary" data-action="reset-all">Ricomincia</button>
-      <button type="button" class="cr-btn-gold" data-action="download-report">Scarica report</button>
+      <button type="button" class="cr-btn-report" data-action="download-report">Scarica report</button>
     </div>
   </div>
 
@@ -1208,7 +1215,7 @@
       </div>
     </div>
 
-    <!-- Поиск расписания на tutu.ru + заметки студента -->
+    <!-- Поиск расписания на tutu.ru + увеличенное поле заметок студента -->
     <div class="cr-tutu-box ru-text">
       <p style="margin:0 0 0.3rem 0; font-weight:bold;">Посмотрите на сайте расписание и цены электричек и поездов из Москвы во Владимир и напишите, какой вариант выбрали бы вы для поездки:</p>
       <a class="cr-tutu-link" href="https://www.tutu.ru/" target="_blank" rel="noopener noreferrer">https://www.tutu.ru/</a>
@@ -1218,7 +1225,7 @@
         <li>тип места</li>
         <li>время в пути</li>
       </ol>
-      <textarea class="cr-textarea" data-note-id="tutu_plan" placeholder="1. ...
+      <textarea class="cr-textarea cr-textarea-tall" rows="5" data-note-id="tutu_plan" placeholder="1. ...
 2. ...
 3. ...
 4. ..."></textarea>
