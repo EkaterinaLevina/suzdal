@@ -1470,14 +1470,14 @@
       <div class="cr-compare-cards">
         <div class="cr-compare-item">
           <h4>Электричка (похожа на итальянский Treno Regionale)</h4>
-          <p><strong>Куда едет:</strong> недалеко из города в <span class="cr-gloss" role="button" tabindex="0" data-lemma="пригород" data-trans="periferia, dintorni della città">пригород</span>, на дачу или в <span class="cr-gloss" role="button" tabindex="0" data-lemma="соседний" data-trans="vicino, confinante">соседний</span> маленький город.</p>
+          <p><strong>Куда едет:</strong> недалеко, из города в <span class="cr-gloss" role="button" tabindex="0" data-lemma="пригород" data-trans="periferia, dintorni della città">пригород</span>, на дачу или в <span class="cr-gloss" role="button" tabindex="0" data-lemma="соседний" data-trans="vicino, confinante">соседний</span> маленький город.</p>
           <p><strong><span class="cr-gloss" role="button" tabindex="0" data-lemma="остановка" data-trans="fermata">Остановки</span>:</strong> <span class="cr-gloss" role="button" tabindex="0" data-lemma="останавливаться (нсв)" data-trans="fermarsi">останавливается</span> почти на каждой станции.</p>
           <p><strong>Билет:</strong> вы покупаете билет без номера места, <span class="cr-gloss" role="button" tabindex="0" data-lemma="то есть" data-trans="cioè, vale a dire">т.е.</span> в вагоне вы выбираете <span class="cr-gloss" role="button" tabindex="0" data-lemma="любой" data-trans="qualsiasi, qualunque">любое</span> свободное место, а если людей много и все места заняты, то вам надо будет стоять (<span class="cr-gloss" role="button" tabindex="0" data-lemma="вся дорога" data-trans="per tutto il tragitto / il viaggio">всю дорогу</span> или пока <span class="cr-gloss" role="button" tabindex="0" data-lemma="освободиться (св)" data-trans="liberarsi (detto di un posto)">не освободится</span> какое-то место).</p>
           <p><strong>Вагоны:</strong> внутри только <span class="cr-gloss" role="button" tabindex="0" data-lemma="сидячее место" data-trans="posto a sedere">сидячие места</span>, как в метро или в автобусе.</p>
         </div>
         <div class="cr-compare-item">
           <h4>Поезд (похож на итальянские Frecciarossa, Intercity или ночной поезд)</h4>
-          <p><strong>Куда едет:</strong> далеко в другой большой город или в другую страну (например, из Москвы в Санкт-Петербург или в Беларусь, Казахстан, Китай и другие страны).</p>
+          <p><strong>Куда едет:</strong> далеко, в другой большой город или в другую страну (например, из Москвы в Санкт-Петербург или в Беларусь, Казахстан, Китай и другие страны).</p>
           <p><strong><span class="cr-gloss" role="button" tabindex="0" data-lemma="остановка" data-trans="fermata">Остановки</span>:</strong> <span class="cr-gloss" role="button" tabindex="0" data-lemma="останавливаться (нсв)" data-trans="fermarsi">останавливается</span> редко, только на <span class="cr-gloss" role="button" tabindex="0" data-lemma="крупный" data-trans="grande, importante">крупных</span> станциях.</p>
           <p><strong>Билет:</strong> в билете всегда есть номер вагона и номер вашего места. Никто не должен стоять <span class="cr-gloss" role="button" tabindex="0" data-lemma="вся дорога" data-trans="per tutto il tragitto / il viaggio">всю дорогу</span> / не надо ждать, когда <span class="cr-gloss" role="button" tabindex="0" data-lemma="освободиться (св)" data-trans="liberarsi (detto di un posto)">освободится</span> место, если всё занято.</p>
           <p><strong>Вагоны:</strong> часто в таких поездах едут ночью, поэтому там есть <span class="cr-gloss" role="button" tabindex="0" data-lemma="спальное место" data-trans="posto letto, cuccetta">спальные места</span> (<span class="cr-gloss" role="button" tabindex="0" data-lemma="полка" data-trans="cuccetta (nel treno)">полки</span>). <span class="cr-gloss" role="button" tabindex="0" data-lemma="также" data-trans="inoltre, anche">Также</span> там есть туалеты, вода и иногда вагон-ресторан.</p>
@@ -1636,13 +1636,6 @@
   function initWidget(root) {
     if (!root || root.dataset.crReady === "1") return;
     root.dataset.crReady = "1";
-
-    // Защита от всплытия кликов наружу в попап Tilda (на границе виджета в фазе всплытия)
-    ["click", "mousedown", "mouseup", "pointerdown", "pointerup", "dragstart", "drop", "submit"].forEach(function(evtName) {
-      root.addEventListener(evtName, function(e) {
-        e.stopPropagation();
-      }, false);
-    });
 
     var currentFontSize = 20;
     try {
@@ -2172,14 +2165,27 @@
       });
     });
 
-    document.addEventListener("click", function(e) {
+    // Единая функция закрытия списков и подсказок при клике мимо них
+    function handleOutsideClick(e) {
       if (!e.target.closest(".cr-dropdown")) {
         closeAllMenus();
       }
       if (!e.target.closest(".cr-gloss") && !e.target.closest("[data-gloss-popover]")) {
         closeGlossPopover();
       }
+    }
+
+    // Вешаем закрытие на сам виджет и на document, а затем останавливаем всплытие наружу для попапа Tilda
+    ["click", "mousedown", "mouseup", "pointerdown", "pointerup", "dragstart", "drop", "submit"].forEach(function(evtName) {
+      root.addEventListener(evtName, function(e) {
+        if (evtName === "click") {
+          handleOutsideClick(e);
+        }
+        e.stopPropagation();
+      }, false);
     });
+
+    document.addEventListener("click", handleOutsideClick);
 
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
